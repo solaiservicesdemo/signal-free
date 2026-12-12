@@ -1,0 +1,34 @@
+name: Update Signal Feed
+
+on:
+  schedule:
+    # Every 4 hours: 6am, 10am, 2pm, 6pm, 10pm UTC
+    # (10pm, 2am, 6am, 10am, 2pm Pacific)
+    - cron: '0 2,6,10,14,18,22 * * *'
+  workflow_dispatch:  # manual trigger
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Fetch RSS feeds and build page
+        run: node fetch.js
+
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./docs
+          force_orphan: true

@@ -1,0 +1,119 @@
+{
+  "categories": {
+    "national": {
+      "label": "National",
+      "color": "#2563eb",
+      "feeds": [
+        { "url": "https://flipboard.com/@associatedpress/u.s.-news-lhl4uphvz.rss", "name": "AP News" },
+        { "url": "https://feeds.npr.org/1001/rss.xml", "name": "NPR" },
+        { "url": "https://news.google.com/rss/search?q=when:24h+site:reuters.com&ceid=US:en&hl=en-US&gl=US", "name": "Reuters" },
+        { "url": "https://www.cbsnews.com/latest/rss/main", "name": "CBS News" }
+      ]
+    },
+    "ny": {
+      "label": "New York",
+      "color": "#7c3aed",
+      "feeds": [
+        { "url": "https://gothamist.com/feed", "name": "Gothamist" },
+        { "url": "https://www.cbsnews.com/newyork/latest/rss/syndicated-local", "name": "CBS NY" }
+      ]
+    },
+    "sandiego": {
+      "label": "San Diego",
+      "color": "#0891b2",
+      "feeds": [
+        { "url": "https://www.kpbs.org/news/index.rss", "name": "KPBS" },
+        { "url": "https://timesofsandiego.com/feed/", "name": "Times of San Diego" },
+        { "url": "https://voiceofsandiego.org/feed/", "name": "Voice of San Diego" }
+      ]
+    },
+    "politics": {
+      "label": "Politics",
+      "color": "#dc2626",
+      "feeds": [
+        { "url": "https://flipboard.com/@associatedpress/politics-h8vn14lnz.rss", "name": "AP Politics" },
+        { "url": "https://feeds.npr.org/1014/rss.xml", "name": "NPR Politics" },
+        { "url": "https://thehill.com/feed/", "name": "The Hill" },
+        { "url": "https://reason.com/feed/", "name": "Reason" },
+        { "url": "https://www.nationalreview.com/feed/", "name": "National Review" }
+      ]
+    },
+    "world": {
+      "label": "World",
+      "color": "#059669",
+      "feeds": [
+        { "url": "https://news.google.com/rss/search?q=when:24h+site:reuters.com/world&ceid=US:en&hl=en-US&gl=US", "name": "Reuters World" },
+        { "url": "https://www.aljazeera.com/xml/rss/all.xml", "name": "Al Jazeera" },
+        { "url": "http://feeds.bbci.co.uk/news/world/rss.xml", "name": "BBC World" },
+        { "url": "https://flipboard.com/@associatedpress/international-news-miluvhmaz.rss", "name": "AP International" }
+      ]
+    },
+    "intlpolitics": {
+      "label": "Intl Politics",
+      "color": "#b45309",
+      "feeds": [
+        { "url": "https://www.foreignaffairs.com/rss.xml", "name": "Foreign Affairs" },
+        { "url": "https://www.aljazeera.com/xml/rss/all.xml", "name": "Al Jazeera" }
+      ]
+    },
+    "science": {
+      "label": "Science",
+      "color": "#4f46e5",
+      "feeds": [
+        { "url": "https://www.nature.com/nature.rss", "name": "Nature" },
+        { "url": "https://feeds.arstechnica.com/arstechnica/science", "name": "Ars Technica" },
+        { "url": "https://www.sciencedaily.com/rss/top/science.xml", "name": "ScienceDaily" },
+        { "url": "https://www.nasa.gov/news-release/feed/", "name": "NASA" }
+      ]
+    },
+    "health": {
+      "label": "Health",
+      "color": "#e11d48",
+      "feeds": [
+        { "url": "https://feeds.npr.org/1128/rss.xml", "name": "NPR Health" },
+        { "url": "https://www.statnews.com/feed/", "name": "STAT News" },
+        { "url": "https://kffhealthnews.org/feed/", "name": "KFF Health News" },
+        { "url": "https://flipboard.com/@associatedpress/health-l59qepnvz.rss", "name": "AP Health" }
+      ]
+    },
+    "neuro": {
+      "label": "Neuro",
+      "color": "#9333ea",
+      "feeds": [
+        { "url": "https://www.sciencedaily.com/rss/mind_brain/neuroscience.xml", "name": "ScienceDaily Neuro" },
+        { "url": "https://www.sciencedaily.com/rss/mind_brain/brain-computer_interfaces.xml", "name": "ScienceDaily BCI" },
+        { "url": "https://neurosciencenews.com/feed/", "name": "Neuroscience News" }
+      ]
+    },
+    "biology": {
+      "label": "Biology",
+      "color": "#16a34a",
+      "feeds": [
+        { "url": "https://www.nature.com/nature.rss", "name": "Nature" },
+        { "url": "https://www.sciencedaily.com/rss/plants_animals/biology.xml", "name": "ScienceDaily Bio" },
+        { "url": "https://phys.org/rss-feed/biology-news/", "name": "Phys.org Biology" }
+      ]
+    },
+    "wildlife": {
+      "label": "Wildlife",
+      "color": "#65a30d",
+      "feeds": [
+        { "url": "https://news.mongabay.com/feed/", "name": "Mongabay" },
+        { "url": "https://news.mongabay.com/list/wildlife/feed/", "name": "Mongabay Wildlife" }
+      ]
+    },
+    "education": {
+      "label": "Education",
+      "color": "#ca8a04",
+      "feeds": [
+        { "url": "https://www.edweek.org/index.rss", "name": "Education Week" },
+        { "url": "https://www.chalkbeat.org/feed/", "name": "Chalkbeat" },
+        { "url": "https://www.the74million.org/feed/", "name": "The 74" }
+      ]
+    }
+  },
+  "settings": {
+    "maxArticlesPerCategory": 8,
+    "maxAgeDays": 3
+  }
+}

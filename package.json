@@ -1,0 +1,12 @@
+{
+  "name": "signal-free",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Free RSS news feed — no tokens, no API, no clickbait",
+  "scripts": {
+    "build": "node fetch.js"
+  },
+  "dependencies": {
+    "xml2js": "^0.6.2"
+  }
+}
