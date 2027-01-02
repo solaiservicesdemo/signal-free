@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal</title>
+<style>
+:root {
+  --bg: #f8f9fa; --bg2: #fff; --fg: #1a1a2e; --fg2: #555;
+  --border: #e0e0e0; --shadow: rgba(0,0,0,.06);
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f0f1a; --bg2: #1a1a2e; --fg: #e8e8f0; --fg2: #999;
+    --border: #2a2a3e; --shadow: rgba(0,0,0,.3);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f0f1a; --bg2: #1a1a2e; --fg: #e8e8f0; --fg2: #999;
+  --border: #2a2a3e; --shadow: rgba(0,0,0,.3);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--font); background: var(--bg); color: var(--fg);
+  line-height: 1.5; min-height: 100dvh;
+}
+.container { max-width: 720px; margin: 0 auto; padding: 16px; }
+
+/* header */
+header { display: flex; align-items: baseline; justify-content: space-between; padding: 24px 0 12px; }
+header h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: -.02em; }
+header .updated { font-size: .75rem; color: var(--fg2); }
+
+/* filter pills */
+.filters {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  padding: 8px 0 16px; position: sticky; top: 0;
+  background: var(--bg); z-index: 10;
+}
+.filter-pill {
+  font-size: .75rem; padding: 4px 10px; border-radius: 999px;
+  border: 1.5px solid var(--pill-color, #666);
+  color: var(--pill-color, #666); background: transparent;
+  cursor: pointer; font-weight: 500; transition: .15s;
+}
+.filter-pill:hover, .filter-pill.active {
+  background: var(--pill-color, #666); color: #fff;
+}
+
+/* cards */
+.card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 14px 16px; margin-bottom: 10px;
+  box-shadow: 0 1px 3px var(--shadow);
+}
+.card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+.pill {
+  font-size: .65rem; font-weight: 600; text-transform: uppercase;
+  padding: 2px 8px; border-radius: 999px; letter-spacing: .04em;
+  background: var(--pill-color, #666); color: #fff;
+}
+.meta { font-size: .72rem; color: var(--fg2); }
+.card-title {
+  display: block; font-size: .95rem; font-weight: 600;
+  color: var(--fg); text-decoration: none; margin-bottom: 6px;
+  line-height: 1.35;
+}
+.card-title:hover { text-decoration: underline; }
+.card-summary { font-size: .82rem; color: var(--fg2); line-height: 1.5; }
+.card-author { font-size: .72rem; color: var(--fg2); margin-top: 6px; display: block; }
+
+/* empty state */
+.empty { text-align: center; padding: 48px 16px; color: var(--fg2); font-size: .9rem; }
+
+footer { text-align: center; padding: 32px 0; font-size: .7rem; color: var(--fg2); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Signal</h1>
+    <span class="updated">Updated Jan 2, 7:17 PM</span>
+  </header>
+
+  <nav class="filters">
+    <button class="filter-pill active" data-filter="all" style="--pill-color:#444">All</button>
+    <button class="filter-pill" data-filter="national" style="--pill-color:#2563eb">National</button>
+      <button class="filter-pill" data-filter="ny" style="--pill-color:#7c3aed">New York</button>
+      <button class="filter-pill" data-filter="sandiego" style="--pill-color:#0891b2">San Diego</button>
+      <button class="filter-pill" data-filter="politics" style="--pill-color:#dc2626">Politics</button>
+      <button class="filter-pill" data-filter="world" style="--pill-color:#059669">World</button>
+      <button class="filter-pill" data-filter="intlpolitics" style="--pill-color:#b45309">Intl Politics</button>
+      <button class="filter-pill" data-filter="science" style="--pill-color:#4f46e5">Science</button>
+      <button class="filter-pill" data-filter="health" style="--pill-color:#e11d48">Health</button>
+      <button class="filter-pill" data-filter="neuro" style="--pill-color:#9333ea">Neuro</button>
+      <button class="filter-pill" data-filter="biology" style="--pill-color:#16a34a">Biology</button>
+      <button class="filter-pill" data-filter="wildlife" style="--pill-color:#65a30d">Wildlife</button>
+      <button class="filter-pill" data-filter="education" style="--pill-color:#ca8a04">Education</button>
+  </nav>
+
+  <main id="feed">
+    <article class="card" data-cat="education">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#ca8a04">Education</span>
+    <span class="meta">Education Week &middot; just now</span>
+  </div>
+  <a href="https://www.edweek.org/events/webinar/the-state-of-k-12-hiring-national-trends-local-realities" target="_blank" rel="noopener" class="card-title">The State of K-12 Hiring: National Trends, Local Realities</a>
+  <p class="card-summary">Rural or urban, every district hires differently. Learn how to build a recruitment strategy around your community's needs.</p>
+  
+</article>
+<article class="card" data-cat="education">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#ca8a04">Education</span>
+    <span class="meta">Education Week &middot; just now</span>
+  </div>
+  <a href="https://www.edweek.org/events/k-12-essentials-forum/pre-k-and-beyond-how-schools-can-best-support-early-learning" target="_blank" rel="noopener" class="card-title">Pre-K and Beyond: How Schools Can Best Support Early Learning</a>
+  <p class="card-summary">Join this free virtual event to learn about expanding prekindergarten offerings and the new opportunities and challenges that presents.</p>
+  
+</article>
+<article class="card" data-cat="education">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#ca8a04">Education</span>
+    <span class="meta">Education Week &middot; just now</span>
+  </div>
+  <a href="https://www.edweek.org/events/webinar/the-grade-after-ai-what-should-we-measure-when-ai-can-do-the-work" target="_blank" rel="noopener" class="card-title">The Grade After AI: What Should We Measure When AI Can Do the Work?</a>
+  <p class="card-summary">Join K-12 leaders to explore how AI is changing grading, what to measure now, and how to keep grades consistent across schools.</p>
+  
+</article>
+<article class="card" data-cat="education">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#ca8a04">Education</span>
+    <span class="meta">Education Week &middot; just now</span>
+  </div>
+  <a href="https://www.edweek.org/events/webinar/what-multilingual-learners-bring-to-literacy-and-how-to-build-on-it" target="_blank" rel="noopener" class="card-title">What Multilingual Learners Bring to Literacy, and How to Build on It</a>
+  <p class="card-summary">Three research-based K-8 literacy practices that school and district leaders can use to better support multilingual learners.</p>
+  
+</article>
+<article class="card" data-cat="world">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#059669">World</span>
+    <span class="meta">BBC World &middot; just now</span>
+  </div>
+  <a href="https://www.bbc.co.uk/news/articles/c5399x2vlkvwo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener" class="card-title">Jeremy Bowen: Successful wars have clear strategic objectives - this one hasn't</a>
+  <p class="card-summary">The United States and Israel have reignited their war against Iran. But what is the objective of this conflict?</p>
+  
+</article>
+<article class="card" data-cat="world">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#059669">World</span>
+    <span class="meta">AP International &middot; just now</span>
+  </div>
+  <a href="https://apnews.com/article/iran-us-israel-war-civilians-missiles-shelters-3b0db425a3abf6fb6a10d7f6c94c50f9?utm_source=flipboard&amp;utm_content=AssociatedPress%2Fmagazine%2FInternational+News" target="_blank" rel="noopener" class="card-title">War has taken on the feeling of a grim routine for many people across the Middle East</a>
+  <p class="card-summary">TEHRAN, Iran (AP) — In Tehran, people are lining up outside gas stations and stocking up on groceries — if they can afford it. In Tel Aviv, the streets are quiet, and residents are staying close to shelters. Across much of the Middle East, war has become a grimly familiar routine for weary …</p>
+  <span class="card-author">By NASSER KARIMI and MELANIE LIDMAN</span>
+</article>
+<article class="card" data-cat="national">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#2563eb">National</span>
+    <span class="meta">CBS News &middot; just now</span>
+  </div>
+  <a href="https://www.cbsnews.com/live-updates/us-airstrikes-iran-trump-tehran/" target="_blank" rel="noopener" class="card-title">Trump says Iranian Supreme Leader Mojtaba Khamenei is dead</a>
+  <p class="card-summary">President Trump said declassified intelligence shows he &quot;had an absolute duty to act&quot; against Iran, citing threats against officials.</p>
+  
+</article>
+<article class="card" data-cat="world">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#059669">World</span>
+    <span class="meta">Reuters World &middot; just now</span>
+  </div>
+  <a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZ1htOWtST0FNTUgwaUVLZ0FiazRPTV9xQkxwQkZwUjg0YXlYMXhVaG5RTDh1QVgtZmhRbDRSZUtjV2JWM3NOZUFxSnRDRmd5cF9FUC1pQXpfLVNIWk1pZ0FlLVptMFRZWTVFNGR1R294U1JvSENxUkQtay1lbmoxWjNaaTlmMzJnZ3RwckdLN1FiZDBUTVZid2FveV9uSG54NGNQZFRlM0toVjQ?oc=5" target="_blank" rel="noopener" class="card-title">Airlines cancel flights after US-Israeli strikes on Iran - Reuters</a>
+  <p class="card-summary">Airlines cancel flights after US-Israeli strikes on Iran  Reuters</p>
+  
+</article>
+<article class="card" data-cat="sandiego">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#0891b2">San Diego</span>
+    <span class="meta">Voice of San Diego &middot; just now</span>
+  </div>
+  <a href="https://voiceofsandiego.org/2027/01/02/san-diego-politics-predictions-for-2027/" target="_blank" rel="noopener" class="card-title">San Diego Politics Predictions for 2027</a>
+  <p class="card-summary">When I asked some interesting San Diegans for their predictions this year, one of them responded &amp;#8220;Scott Lewis will be funny again.&amp;#8221; Sorry, no chance. I gave my surveyed people [&amp;#8230;]
+The post San Diego Politics Predictions for 2027 appeared first on Voice of San Diego.</p>
+  <span class="card-author">By Scott Lewis</span>
+</article>
+<article class="card" data-cat="world">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#059669">World</span>
+    <span class="meta">Al Jazeera &middot; just now</span>
+  </div>
+  <a href="https://www.aljazeera.com/video/newsfeed/2027/1/2/no-cessation-of-fire-irans-supreme-leader-orders-troops?traffic_source=rss" target="_blank" rel="noopener" class="card-title">‘No cessation of fire’: Iran’s Supreme Leader orders troops</a>
+  <p class="card-summary">Iran&amp;#039;s Supreme Leader Mojtaba Khamenei has ordered troops to continue fighting after the US and Israel resumed strikes.</p>
+  
+</article>
+<article class="card" data-cat="intlpolitics">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#b45309">Intl Politics</span>
+    <span class="meta">Al Jazeera &middot; just now</span>
+  </div>
+  <a href="https://www.aljazeera.com/video/newsfeed/2027/1/2/no-cessation-of-fire-irans-supreme-leader-orders-troops?traffic_source=rss" target="_blank" rel="noopener" class="card-title">‘No cessation of fire’: Iran’s Supreme Leader orders troops</a>
+  <p class="card-summary">Iran&amp;#039;s Supreme Leader Mojtaba Khamenei has ordered troops to continue fighting after the US and Israel resumed strikes.</p>
+  
+</article>
+<article class="card" data-cat="sandiego">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#0891b2">San Diego</span>
+    <span class="meta">Times of San Diego &middot; just now</span>
+  </div>
+  <a href="https://timesofsandiego.com/education/2027/01/02/newsom-opts-california-into-trumps-scholarship-tax-credit-program/" target="_blank" rel="noopener" class="card-title">Newsom opts California into Trump’s scholarship tax credit program</a>
+  <p class="card-summary">The California Teachers Association, a long-time backer of Newsom and funder of his gubernatorial campaigns, denounced the decision.</p>
+  <span class="card-author">By John Fensterwald • EdSource</span>
+</article>
+<article class="card" data-cat="politics">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#dc2626">Politics</span>
+    <span class="meta">The Hill &middot; just now</span>
+  </div>
+  <a href="https://thehill.com/opinion/healthcare/6312081-bipartisan-mental-health-care-priorities/" target="_blank" rel="noopener" class="card-title">Mental wellbeing is nonpartisan. Let’s get to work.</a>
+  <p class="card-summary">National Council for Mental Wellbeing president and CEO Chuck Ingoglia stated that the organization will work with Congress and the administration over the next two years to protect access to care and strengthen the behavioral health workforce following concerns that the One Big Beautiful Bill Ac...</p>
+  <span class="card-author">By Chuck Ingoglia, opinion contributor</span>
+</article>
+<article class="card" data-cat="national">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#2563eb">National</span>
+    <span class="meta">CBS News &middot; just now</span>
+  </div>
+  <a href="https://www.cbsnews.com/news/iran-supreme-leader-mojtaba-khamenei-us-israel-strikes/" target="_blank" rel="noopener" class="card-title">Khamenei's reported death marks 2nd killing of a top Iranian leader</a>
+  <p class="card-summary">Iranian Supreme Leader Mojtaba Khamenei was targeted in airstrikes on Iran on Jan. 1. Iran's foreign minister denied that he was killed.</p>
+  
+</article>
+<article class="card" data-cat="world">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#059669">World</span>
+    <span class="meta">Reuters World &middot; just now</span>
+  </div>
+  <a href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxQZERwem9mQ3dxZDBURmFOMVUxM3paWm85UGl2TmVfS3ozTkRzcWMtcTVXNVc2dGhRSmtEdmdDR2NhZXU0LVVONEJ0LXh2NmV1RGMzTElpOHp3ZUh5VDVicU9uWTl6eV83VWRxMDIxTXFiUVVCZTVpbnpRYk9hRWFBRmJ0c0NubkNmNzJVczctUl9rUFhsaU85LXFTWG5hYzJUR0ViUmlFS0xjZ0tiMGw5QjBHQmJjUVdkakxV?oc=5" target="_blank" rel="noopener" class="card-title">Azerbaijan says drones entered its airspace from Iran, five neutralised - Reuters</a>
+  <p class="card-summary">Azerbaijan says drones entered its airspace from Iran, five neutralised  Reuters</p>
+  
+</article>
+<article class="card" data-cat="national">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#2563eb">National</span>
+    <span class="meta">CBS News &middot; just now</span>
+  </div>
+  <a href="https://www.cbsnews.com/news/this-week-on-sunday-morning-jan-3-2027/" target="_blank" rel="noopener" class="card-title">This week on &quot;Sunday Morning&quot; (Jan. 3)</a>
+  <p class="card-summary">A look at the features for this week's broadcast of the Emmy-winning program, hosted by Jane Pauley.</p>
+  
+</article>
+<article class="card" data-cat="national">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#2563eb">National</span>
+    <span class="meta">CBS News &middot; just now</span>
+  </div>
+  <a href="https://www.cbsnews.com/video/cbs-saturday-morning-year-in-review/" target="_blank" rel="noopener" class="card-title">&quot;CBS Saturday Morning&quot; year in review</a>
+  <p class="card-summary">Kelly O'Grady and Adriana Diaz look back on 2026 and the past year of &quot;CBS Saturday Morning.&quot;</p>
+  
+</article>
+<article class="card" data-cat="politics">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#dc2626">Politics</span>
+    <span class="meta">The Hill &middot; just now</span>
+  </div>
+  <a href="https://thehill.com/the-120/6313058-democrats-policy-first-steps/" target="_blank" rel="noopener" class="card-title">Democrats tee up policy agenda for first week</a>
+  <p class="card-summary">House Democrats formally outlined their first policy steps for the 120th Congress just before they are set to take control of the chamber on Jan. 3.  In a nearly 70-page rules package, which is expected to be adopted Sunday evening, the party set up votes on over two dozen bills for the first wee...</p>
+  <span class="card-author">By Sarah Davis</span>
+</article>
+<article class="card" data-cat="national">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#2563eb">National</span>
+    <span class="meta">CBS News &middot; just now</span>
+  </div>
+  <a href="https://www.cbsnews.com/video/hegseth-we-negotiation-with-bombs-us-israel-strikes-on-iran/" target="_blank" rel="noopener" class="card-title">Hegseth says &quot;we negotiate with bombs&quot; after U.S.-Israel strikes on Iran</a>
+  <p class="card-summary">Defense Secretary Pete Hegseth praised the latest U.S.-Israeli strikes on Iran, saying the U.S. military wants to damage infrastructure and end the IRGC's weapons programs.</p>
+  
+</article>
+<article class="card" data-cat="world">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#059669">World</span>
+    <span class="meta">Al Jazeera &middot; just now</span>
+  </div>
+  <a href="https://www.aljazeera.com/video/newsfeed/2027/1/2/2-1-sv-why-iran-is-targeting-gulf-countries?traffic_source=rss" target="_blank" rel="noopener" class="card-title">Why Iran is targeting Gulf economies and civilians</a>
+  <p class="card-summary">Regional analyst Rashid Al-Mohannadi speaks to Al Jazeera on Iran’s attacks on Gulf states.</p>
+  
+</article>
+<article class="card" data-cat="intlpolitics">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#b45309">Intl Politics</span>
+    <span class="meta">Al Jazeera &middot; just now</span>
+  </div>
+  <a href="https://www.aljazeera.com/video/newsfeed/2027/1/2/2-1-sv-why-iran-is-targeting-gulf-countries?traffic_source=rss" target="_blank" rel="noopener" class="card-title">Why Iran is targeting Gulf economies and civilians</a>
+  <p class="card-summary">Regional analyst Rashid Al-Mohannadi speaks to Al Jazeera on Iran’s attacks on Gulf states.</p>
+  
+</article>
+<article class="card" data-cat="national">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#2563eb">National</span>
+    <span class="meta">Reuters &middot; just now</span>
+  </div>
+  <a href="https://news.google.com/rss/articles/CBMiygFBVV95cUxOcmdjNldTLVJyczJ6RFRpQnMzaXBIcUdqWTBTOXRKZHpsZjhMak1faHFRcWNBRU9uWFdwdDdEaXFZRlppSy1Ba29pUkRZa3F2eHhZSlJHVFh2ZURUX3VkUi1OZ1otUjIxTlRRTlJBakg0RmJKeTNZMDByTUpQU3E4N3IyQm0xM2JnUFlkaGJDS3p3ZE1jd1lMSFpxTmRmVDlCWUdrMGdjTTg5YUlaWjNfeXZMZi1ja3Vwb1FVSGZmVUt1dUJfUUJHM25n?oc=5" target="_blank" rel="noopener" class="card-title">Odegaard double sends Arsenal seven points clear, Brighton beat Man Utd to go second - Reuters</a>
+  <p class="card-summary">Odegaard double sends Arsenal seven points clear, Brighton beat Man Utd to go second  Reuters</p>
+  
+</article>
+<article class="card" data-cat="national">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#2563eb">National</span>
+    <span class="meta">Reuters &middot; just now</span>
+  </div>
+  <a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZV9BSjkwOG1SWG8zZVExRVg0U0N1Mk1TSGN5cGJGREFnWFBWQzlqclNOUFR0YXNQTUVIQWMtYnBSckJ3a2VqOHNaOEFDN0dEb2J6bFIyMUhWclk0NEl0V3p2bDVxNXhseTFqNTRWSkxRUndtaTg5VVlFVFRQc2VzSDlLN0ZPQjhoZHh0c0lTT0dWSVRVQkd4b0xJMmlYREMxZlpIR2d4OXJXNUE?oc=5" target="_blank" rel="noopener" class="card-title">Trump says Iran supreme leader is dead as strikes kick off wave of reprisals - Reuters</a>
+  <p class="card-summary">Trump says Iran supreme leader is dead as strikes kick off wave of reprisals  Reuters</p>
+  
+</article>
+<article class="card" data-cat="world">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#059669">World</span>
+    <span class="meta">Reuters World &middot; just now</span>
+  </div>
+  <a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZV9BSjkwOG1SWG8zZVExRVg0U0N1Mk1TSGN5cGJGREFnWFBWQzlqclNOUFR0YXNQTUVIQWMtYnBSckJ3a2VqOHNaOEFDN0dEb2J6bFIyMUhWclk0NEl0V3p2bDVxNXhseTFqNTRWSkxRUndtaTg5VVlFVFRQc2VzSDlLN0ZPQjhoZHh0c0lTT0dWSVRVQkd4b0xJMmlYREMxZlpIR2d4OXJXNUE?oc=5" target="_blank" rel="noopener" class="card-title">Trump says Iran supreme leader is dead as strikes kick off wave of reprisals - Reuters</a>
+  <p class="card-summary">Trump says Iran supreme leader is dead as strikes kick off wave of reprisals  Reuters</p>
+  
+</article>
+<article class="card" data-cat="national">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#2563eb">National</span>
+    <span class="meta">Reuters &middot; just now</span>
+  </div>
+  <a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxQcmNMM2RZSkg3dlVHRExkZUlFRkdIbWNCclhwMnc5V0s5TnIwR1ZCa2RsNDFEQkhXNnQtSl9FWmhwOWU1UDdQLWhHSTFZSi1zLWpjek5wcFdPa3N1TWdVOTJJRHdLdmZmSU5XdEsyU3hzQjJOZ3E0M1gyS3QwYmdMdmdlejY2TXFaREJGbmU5YjNrclZ6V2R6ZG9YSDlIc0w0MC1EUzFNa2RJcXIxM3hF?oc=5" target="_blank" rel="noopener" class="card-title">Iran threatens Gulf oil terminal attacks, Saudi Arabia says largest refinery hit - Reuters</a>
+  <p class="card-summary">Iran threatens Gulf oil terminal attacks, Saudi Arabia says largest refinery hit  Reuters</p>
+  
+</article>
+<article class="card" data-cat="world">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#059669">World</span>
+    <span class="meta">Reuters World &middot; just now</span>
+  </div>
+  <a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxQcmNMM2RZSkg3dlVHRExkZUlFRkdIbWNCclhwMnc5V0s5TnIwR1ZCa2RsNDFEQkhXNnQtSl9FWmhwOWU1UDdQLWhHSTFZSi1zLWpjek5wcFdPa3N1TWdVOTJJRHdLdmZmSU5XdEsyU3hzQjJOZ3E0M1gyS3QwYmdMdmdlejY2TXFaREJGbmU5YjNrclZ6V2R6ZG9YSDlIc0w0MC1EUzFNa2RJcXIxM3hF?oc=5" target="_blank" rel="noopener" class="card-title">Iran threatens Gulf oil terminal attacks, Saudi Arabia says largest refinery hit - Reuters</a>
+  <p class="card-summary">Iran threatens Gulf oil terminal attacks, Saudi Arabia says largest refinery hit  Reuters</p>
+  
+</article>
+<article class="card" data-cat="politics">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#dc2626">Politics</span>
+    <span class="meta">The Hill &middot; just now</span>
+  </div>
+  <a href="https://thehill.com/policy/international/6313051-netanyahu-supports-us-israel-iran-strikes/" target="_blank" rel="noopener" class="card-title">Netanyahu: Israel ‘must not back down from overthrowing the Iranian regime’</a>
+  <p class="card-summary">Former Israeli Prime Minister Benjamin Netanyahu took to social platform X on Saturday to support United States-Israel attacks on Iran, claiming that plans for the operation had been in the works for months. “Israel is at a fateful moment,” Netanyahu wrote. “Once again, we have launched a devasta...</p>
+  <span class="card-author">By Cecilia Mould</span>
+</article>
+<article class="card" data-cat="politics">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#dc2626">Politics</span>
+    <span class="meta">AP Politics &middot; just now</span>
+  </div>
+  <a href="https://apnews.com/article/janeese-lewis-george-mayor-trump-district-columbia-7371032fee222e0353ce9709d5bc2f06?utm_source=flipboard&amp;utm_content=AssociatedPress%2Fmagazine%2FPolitics" target="_blank" rel="noopener" class="card-title">Janeese Lewis George takes over as mayor of the nation's capital and awaits a meeting with Trump</a>
+  <p class="card-summary">WASHINGTON (AP) — Janeese Lewis George, a democratic socialist and former member of the District of Columbia Council, was sworn in Saturday as mayor of the nation’s capital, taking charge of a city where President Donald Trump has inserted himself in local matters. “My family has called this great …</p>
+  <span class="card-author">By Associated Press</span>
+</article>
+<article class="card" data-cat="ny">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#7c3aed">New York</span>
+    <span class="meta">Gothamist &middot; 1h ago</span>
+  </div>
+  <a href="https://gothamist.com/news/five-hospitalized-after-east-village-box-truck-explosion-now-in-stable-condition" target="_blank" rel="noopener" class="card-title">Five hospitalized after East Village box truck explosion now in stable condition</a>
+  <p class="card-summary">A 60-year-old man is in NYPD custody while he receives treatment at Bellevue Hospital. [ more › ]</p>
+  <span class="card-author">By David Brand</span>
+</article>
+<article class="card" data-cat="politics">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#dc2626">Politics</span>
+    <span class="meta">AP Politics &middot; 1h ago</span>
+  </div>
+  <a href="https://apnews.com/article/iran-khamenei-supreme-leader-war-7ba4faa78d6fde8d6901edbfe75db9ff?utm_source=flipboard&amp;utm_content=AssociatedPress%2Fmagazine%2FPolitics" target="_blank" rel="noopener" class="card-title">US and Israel say Iran's supreme leader Khamenei has been killed in strikes, like his father was</a>
+  <p class="card-summary">Supreme Leader Ayatollah Mojtaba Khamenei became Iran’s paramount ruler after an Israeli airstrike killed his father last year, and he was never seen in public after that. U.S. President Donald Trump now says he has met the same fate, killed in the new round of strikes. Israel’s leader confirmed ...</p>
+  <span class="card-author">By THE ASSOCIATED PRESS</span>
+</article>
+<article class="card" data-cat="intlpolitics">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#b45309">Intl Politics</span>
+    <span class="meta">Al Jazeera &middot; 1h ago</span>
+  </div>
+  <a href="https://www.aljazeera.com/news/2027/1/2/mojtaba-khamenei-irans-supreme-leader-trump-claims-killed-by-us-israel?traffic_source=rss" target="_blank" rel="noopener" class="card-title">Mojtaba Khamenei: Iran’s supreme leader Trump claims ‘killed’ by US, Israel</a>
+  <p class="card-summary">Iran has yet to confirm the death of Iran&amp;#039;s supreme leader after US President Donald Trump said he was killed in strike.</p>
+  
+</article>
+<article class="card" data-cat="politics">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#dc2626">Politics</span>
+    <span class="meta">The Hill &middot; 1h ago</span>
+  </div>
+  <a href="https://thehill.com/opinion/finance/6311913-americans-hide-financial-secrets/" target="_blank" rel="noopener" class="card-title">Millions of Americans are lying to their partners about money</a>
+  <p class="card-summary">According to a recent Talker Research survey, close to 60 percent of adults with romantic partners in the U.S. keep at least one financial secret from their partner.</p>
+  <span class="card-author">By John Mac Ghlionn, opinion contributor</span>
+</article>
+<article class="card" data-cat="intlpolitics">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#b45309">Intl Politics</span>
+    <span class="meta">Al Jazeera &middot; 1h ago</span>
+  </div>
+  <a href="https://www.aljazeera.com/news/2027/1/2/trump-claims-irans-supreme-leader-mojtaba-khamenei-killed-in-strikes?traffic_source=rss" target="_blank" rel="noopener" class="card-title">Trump claims Iran’s Supreme Leader Mojtaba Khamenei killed in strikes</a>
+  <p class="card-summary">Iran has not confirmed the death.</p>
+  
+</article>
+<article class="card" data-cat="politics">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#dc2626">Politics</span>
+    <span class="meta">The Hill &middot; 1h ago</span>
+  </div>
+  <a href="https://thehill.com/policy/international/6312974-zelensky-trump-ukraine-ceasefire/" target="_blank" rel="noopener" class="card-title">Zelensky talked with Trump on ‘third phase’ of Ukraine, Russia ceasefire</a>
+  <p class="card-summary">Ukrainian President Volodymyr Zelensky spoke with President Trump about the &amp;#8220;third phase&amp;#8221; of a Ukraine-Russia ceasefire agreement, the leader said Saturday in a post on the social media platform X. Although a 48-hour ceasefire for Christmas ended in both countries accusing each other ...</p>
+  <span class="card-author">By Cecilia Mould</span>
+</article>
+<article class="card" data-cat="intlpolitics">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#b45309">Intl Politics</span>
+    <span class="meta">Al Jazeera &middot; 1h ago</span>
+  </div>
+  <a href="https://www.aljazeera.com/video/newsfeed/2027/1/2/what-the-new-congress-means-for-donald-trump?traffic_source=rss" target="_blank" rel="noopener" class="card-title">What the new Congress means for Donald Trump</a>
+  <p class="card-summary">Al Jazeera’s Ahmed Ghoneim explains how the new US Congress could reshape Donald Trump’s final two years in office.</p>
+  
+</article>
+<article class="card" data-cat="politics">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#dc2626">Politics</span>
+    <span class="meta">The Hill &middot; 1h ago</span>
+  </div>
+  <a href="https://thehill.com/policy/defense/6312984-trump-says-iran-supreme-leader-dead-after-us-israeli-strikes/" target="_blank" rel="noopener" class="card-title">Trump says Iran’s supreme leader dead after US-Israeli strikes</a>
+  <p class="card-summary">President Trump said on Saturday that Iran’s Supreme Leader Mojtaba Khamenei is dead along with “numerous” high-ranking Iranian generals after the U.S. and Israel renewed large-scale military strikes the day before.&amp;#160; “The Ayatollah was the single individual most responsible for Iran’s growin...</p>
+  <span class="card-author">By Filip Timotija</span>
+</article>
+<article class="card" data-cat="education">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#ca8a04">Education</span>
+    <span class="meta">The 74 &middot; 1h ago</span>
+  </div>
+  <a href="https://www.the74million.org/article/why-nyc-home-schooling-remains-near-record-highs-as-parents-seek-alternatives/" target="_blank" rel="noopener" class="card-title">Why NYC Home Schooling Remains Near Record Highs as Parents Seek Alternatives</a>
+  <p class="card-summary">A Queens mom removed her kindergartner from school after he seemed overwhelmed, reasoning he’d benefit from her one-on-one help. Another has turned her Queens living room into a school where she uses a program called ABC Jesus Loves Me to give her 3-year-old daughter a Christian education. After ...</p>
+  <span class="card-author">By Olivia Sippel and Keyian  Vafai and Jennifer  Ward</span>
+</article>
+<article class="card" data-cat="intlpolitics">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#b45309">Intl Politics</span>
+    <span class="meta">Al Jazeera &middot; 1h ago</span>
+  </div>
+  <a href="https://www.aljazeera.com/opinions/2027/1/2/trumps-strategy-for-the-third-phase-of-the-iran-war?traffic_source=rss" target="_blank" rel="noopener" class="card-title">Trump’s strategy for the third phase of the Iran war</a>
+  <p class="card-summary">The US president knows he has to finish the job in Iran, and Democrats may find it hard to stop him.</p>
+  
+</article>
+<article class="card" data-cat="intlpolitics">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#b45309">Intl Politics</span>
+    <span class="meta">Al Jazeera &middot; 1h ago</span>
+  </div>
+  <a href="https://www.aljazeera.com/video/newsfeed/2027/1/2/white-house-dismisses-claims-cuba-poses-a-small-threat-to-us?traffic_source=rss" target="_blank" rel="noopener" class="card-title">White House dismisses claims Cuba poses a ‘small’ threat to US</a>
+  <p class="card-summary">White House spokesperson Mike Waltz said President Donald Trump acted against Cuba due to ‘drone and maritime threats’.</p>
+  
+</article>
+<article class="card" data-cat="intlpolitics">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#b45309">Intl Politics</span>
+    <span class="meta">Al Jazeera &middot; 1h ago</span>
+  </div>
+  <a href="https://www.aljazeera.com/video/newsfeed/2027/1/2/2-1-sv-bangladesh-six-killed-hasina-gopalganj-clashes?traffic_source=rss" target="_blank" rel="noopener" class="card-title">Six killed as Bangladesh forces accused of firing on Hasina supporters</a>
+  <p class="card-summary">At least six people were killed and dozens injured after security forces allegedly opened fire.</p>
+  
+</article>
+<article class="card" data-cat="ny">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#7c3aed">New York</span>
+    <span class="meta">Gothamist &middot; 3h ago</span>
+  </div>
+  <a href="https://gothamist.com/news/newark-closes-out-2026-with-fewest-murders-on-record" target="_blank" rel="noopener" class="card-title">Newark closes out 2026 with fewest murders on record</a>
+  <p class="card-summary">Newar Mayor Ras Baraka in 2025.
+  
+
+The Brick City had once been considered one of the nation&amp;#x27;s most dangerous communities. [ more › ]</p>
+  <span class="card-author">By Michael Sol Warren</span>
+</article>
+<article class="card" data-cat="sandiego">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#0891b2">San Diego</span>
+    <span class="meta">Times of San Diego &middot; 3h ago</span>
+  </div>
+  <a href="https://timesofsandiego.com/education/2027/01/02/have-a-seat-literally-mission-bay-high-selling-pieces-of-its-music-history/" target="_blank" rel="noopener" class="card-title">Have a seat! Literally. Mission Bay High selling pieces of its music history</a>
+  <p class="card-summary">With renovations to the Pacific Beach school’s auditorium set to begin in January, the Mission Bay High School Music Boosters are selling its original wooden seats to help pay for additional audio equipment. Orders must be placed by Tuesday, Jan. 5</p>
+  <span class="card-author">By Karen Pearlman • Special for Times of San Diego</span>
+</article>
+<article class="card" data-cat="science">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#4f46e5">Science</span>
+    <span class="meta">ScienceDaily &middot; 3h ago</span>
+  </div>
+  <a href="https://www.sciencedaily.com/releases/2026/12/261221234548.htm" target="_blank" rel="noopener" class="card-title">Scientists finally found the ocean’s missing plastic, and it’s worse than we thought</a>
+  <p class="card-summary">Scientists have discovered an estimated 27 million tons of nanoplastics in the North Atlantic Ocean, potentially solving one of the biggest mysteries surrounding global plastic pollution. These nearly invisible particles could permeate entire marine food chains, with consequences that remain larg...</p>
+  
+</article>
+<article class="card" data-cat="ny">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#7c3aed">New York</span>
+    <span class="meta">Gothamist &middot; 3h ago</span>
+  </div>
+  <a href="https://gothamist.com/news/van-goghs-the-starry-night-was-not-damaged-in-red-paint-protest-moma-says" target="_blank" rel="noopener" class="card-title">Van Gogh’s The Starry Night undamaged in red-paint protest, MoMA says</a>
+  <p class="card-summary">MoMA will be open on Saturday for its normal hours. [ more › ]</p>
+  <span class="card-author">By David Brand</span>
+</article>
+<article class="card" data-cat="sandiego">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#0891b2">San Diego</span>
+    <span class="meta">Times of San Diego &middot; 4h ago</span>
+  </div>
+  <a href="https://timesofsandiego.com/military/2027/01/02/when-downtown-san-diego-supplied-the-pacific-fleet/" target="_blank" rel="noopener" class="card-title">When Downtown San Diego supplied the Pacific Fleet</a>
+  <p class="card-summary">The area's importance as a supply and personnel hub dates back to the 1920s and construction at the Embarcadero.</p>
+  <span class="card-author">By Debbie L. Sklar • Special for Times of San Diego</span>
+</article>
+<article class="card" data-cat="science">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#4f46e5">Science</span>
+    <span class="meta">ScienceDaily &middot; 4h ago</span>
+  </div>
+  <a href="https://www.sciencedaily.com/releases/2026/12/261215225726.htm" target="_blank" rel="noopener" class="card-title">A 4.1-billion-year-old meteorite reveals a time when Mars was more like Earth</a>
+  <p class="card-summary">A rare 4.1-billion-year-old meteorite offers an unprecedented window into a warmer, wetter, and potentially habitable Mars. Its unusual chemical signatures reveal evidence of ancient water activity, providing valuable clues about when and where life might once have emerged on the Red Planet.</p>
+  
+</article>
+<article class="card" data-cat="health">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#e11d48">Health</span>
+    <span class="meta">AP Health &middot; 5h ago</span>
+  </div>
+  <a href="https://apnews.com/article/food-scanner-apps-grocery-store-healthy-b76f07b6ae7b603b4eb622c0c095b792?utm_source=flipboard&amp;utm_content=AssociatedPress%2Fmagazine%2FHealth" target="_blank" rel="noopener" class="card-title">More Americans are using food scanner apps at grocery stores. But do they need them?</a>
+  <p class="card-summary">SIOUX FALLS, S.D. (AP) — Catherine Gretschel used a food scanner app as she shopped for her family’s Thanksgiving meal. After some items popped up as unhealthy, she opted to skip certain side dishes. “After seeing that, it just made me feel so uncomfortable knowing that I could potentially be …</p>
+  <span class="card-author">By SARAH RAZA</span>
+</article>
+<article class="card" data-cat="ny">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#7c3aed">New York</span>
+    <span class="meta">Gothamist &middot; 6h ago</span>
+  </div>
+  <a href="https://gothamist.com/news/nyc-stargazers-can-catch-celestial-fireworks-and-another-supermoon-in-january" target="_blank" rel="noopener" class="card-title">NYC stargazers can catch celestial fireworks and another supermoon in January</a>
+  <p class="card-summary">The Quadrantids meteor shower peaks Jan. 3-4 as supermoon season continues. [ more › ]</p>
+  <span class="card-author">By Rosemary Misdary</span>
+</article>
+<article class="card" data-cat="biology">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#16a34a">Biology</span>
+    <span class="meta">ScienceDaily Bio &middot; 6h ago</span>
+  </div>
+  <a href="https://www.sciencedaily.com/releases/2026/12/261215010448.htm" target="_blank" rel="noopener" class="card-title">This tiny mouse lives where scientists thought mammals couldn’t survive</a>
+  <p class="card-summary">A tiny mouse living at astonishing elevations in the Andes is rewriting what scientists thought possible for mammalian life. Despite freezing temperatures, dangerously low oxygen levels, and scarce food, these mice survive thanks to a remarkable combination of evolutionary adaptations. Their musc...</p>
+  
+</article>
+<article class="card" data-cat="health">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#e11d48">Health</span>
+    <span class="meta">NPR Health &middot; 6h ago</span>
+  </div>
+  <a href="https://www.npr.org/2027/01/02/nx-s1-6095446/fda-approves-a-record-61-novel-drugs-in-2026-from-cancer-to-weight-loss" target="_blank" rel="noopener" class="card-title">FDA approves a record 61 novel drugs in 2026, from cancer to weight loss</a>
+  <p class="card-summary">The Food and Drug Administration approved more novel drugs in 2026 than any other year: 61. These are new molecular entities that span cancer treatments, weight loss drugs and rare diseases.</p>
+  <span class="card-author">By Sydney Lupkin</span>
+</article>
+<article class="card" data-cat="science">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#4f46e5">Science</span>
+    <span class="meta">ScienceDaily &middot; 7h ago</span>
+  </div>
+  <a href="https://www.sciencedaily.com/releases/2026/12/261215225741.htm" target="_blank" rel="noopener" class="card-title">Scientists may have cracked the mystery of a volcanic giant beneath the Pacific</a>
+  <p class="card-summary">Scientists may have cracked the mystery of how Earth's largest oceanic plateau formed beneath the Pacific Ocean. Their findings suggest that an unusual combination of intense heat and dense, easily melted rock deep within Earth could explain the origins of this enormous volcanic structure.</p>
+  
+</article>
+<article class="card" data-cat="education">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#ca8a04">Education</span>
+    <span class="meta">The 74 &middot; 7h ago</span>
+  </div>
+  <a href="https://www.the74million.org/article/in-philadelphia-intensive-tutoring-shows-promise-in-boosting-literacy-rates/" target="_blank" rel="noopener" class="card-title">In Philadelphia, Intensive Tutoring Shows Promise in Boosting Literacy Rates</a>
+  <p class="card-summary">Philadelphia teacher Megan Zor frequently references one statistic: About 95% of all children can learn to read proficiently. But reading will not come easily to all kids. Research shows some will need intensive support — a reality Zor, who teaches English language learners at John Moffet Element...</p>
+  <span class="card-author">By Rebecca Redelmeier</span>
+</article>
+<article class="card" data-cat="science">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#4f46e5">Science</span>
+    <span class="meta">ScienceDaily &middot; 9h ago</span>
+  </div>
+  <a href="https://www.sciencedaily.com/releases/2026/12/261215225747.htm" target="_blank" rel="noopener" class="card-title">A radical new Alzheimer’s drug could restore memory by reprogramming brain cells</a>
+  <p class="card-summary">Scientists have developed an experimental Alzheimer’s drug that reprograms gene activity in brain cells, reducing harmful protein buildup while restoring memory and cognitive function in animal models. The breakthrough could usher in a new generation of treatments that target the underlying mecha...</p>
+  
+</article>
+<article class="card" data-cat="neuro">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#9333ea">Neuro</span>
+    <span class="meta">ScienceDaily Neuro &middot; 9h ago</span>
+  </div>
+  <a href="https://www.sciencedaily.com/releases/2026/12/261215225747.htm" target="_blank" rel="noopener" class="card-title">A radical new Alzheimer’s drug could restore memory by reprogramming brain cells</a>
+  <p class="card-summary">Scientists have developed an experimental Alzheimer’s drug that reprograms gene activity in brain cells, reducing harmful protein buildup while restoring memory and cognitive function in animal models. The breakthrough could usher in a new generation of treatments that target the underlying mecha...</p>
+  
+</article>
+<article class="card" data-cat="health">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#e11d48">Health</span>
+    <span class="meta">NPR Health &middot; 9h ago</span>
+  </div>
+  <a href="https://www.npr.org/2027/01/02/nx-s1-6097376/estrogen-patch-shortage-faq" target="_blank" rel="noopener" class="card-title">What to do if you're having trouble getting your estrogen patch</a>
+  <p class="card-summary">Do call your pharmacist and doctor — but don't just cut the patch in half.</p>
+  <span class="card-author">By Shannon Firth</span>
+</article>
+<article class="card" data-cat="health">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#e11d48">Health</span>
+    <span class="meta">NPR Health &middot; 9h ago</span>
+  </div>
+  <a href="https://www.npr.org/2027/01/02/nx-s1-6097375/estrogen-patch-estradiol-menopause-fda-shortage" target="_blank" rel="noopener" class="card-title">Estrogen patches are having a moment — and they can be difficult to get</a>
+  <p class="card-summary">For months now, women have been having trouble trying to fill prescriptions for estrogen patches to treat menopause symptoms. Increased demand and a limited number of drugmakers fuel the problem.</p>
+  <span class="card-author">By Shannon Firth</span>
+</article>
+<article class="card" data-cat="science">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#4f46e5">Science</span>
+    <span class="meta">NASA &middot; 14h ago</span>
+  </div>
+  <a href="https://science.nasa.gov/image-article/apod-2027-january-2-galaxies-in-space/" target="_blank" rel="noopener" class="card-title">APOD: 2027 January 2 – Galaxies in Space</a>
+  <p class="card-summary">APOD Science APOD APOD: 2027 January 2 –… Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation wri...</p>
+  
+</article>
+<article class="card" data-cat="ny">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#7c3aed">New York</span>
+    <span class="meta">CBS NY &middot; 14h ago</span>
+  </div>
+  <a href="https://www.cbsnews.com/newyork/news/east-village-truck-explosion/" target="_blank" rel="noopener" class="card-title">Man injured in East Village truck explosion says &quot;it didn't feel real&quot;</a>
+  <p class="card-summary">A man who was injured in the truck explosion in the East Village on Friday says it didn't feel real.</p>
+  <span class="card-author">By Kristie  Keleshian</span>
+</article>
+<article class="card" data-cat="sandiego">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#0891b2">San Diego</span>
+    <span class="meta">Voice of San Diego &middot; 16h ago</span>
+  </div>
+  <a href="https://voiceofsandiego.org/2027/01/01/vosd-podcast-what-we-learned-in-2026/" target="_blank" rel="noopener" class="card-title">VOSD Podcast: What We Learned in 2026</a>
+  <p class="card-summary">Happy New Year! For our first episode of 2027, hosts Bella Ross and Andrea Sanchez-Villafaña asked their Voice of San Diego colleagues one question: What did you learn this year? [&amp;#8230;]
+The post VOSD Podcast: What We Learned in 2026 appeared first on Voice of San Diego.</p>
+  <span class="card-author">By Matt Skraby</span>
+</article>
+<article class="card" data-cat="ny">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#7c3aed">New York</span>
+    <span class="meta">CBS NY &middot; 19h ago</span>
+  </div>
+  <a href="https://www.cbsnews.com/newyork/news/new-jersey-turnpike-garden-state-parkway-tolls-increasing-path-fare-2027/" target="_blank" rel="noopener" class="card-title">New Jersey Turnpike, Garden State Parkway tolls increasing in 2027, along with PATH fares</a>
+  <p class="card-summary">New Jersey drivers and PATH riders will pay more to get around in the new year.</p>
+  <span class="card-author">By Christine  Sloan</span>
+</article>
+<article class="card" data-cat="ny">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#7c3aed">New York</span>
+    <span class="meta">CBS NY &middot; 19h ago</span>
+  </div>
+  <a href="https://www.cbsnews.com/newyork/news/cosmic-diner-nyc-closing/" target="_blank" rel="noopener" class="card-title">Cosmic Diner in Manhattan closing after over 50 years in business</a>
+  <p class="card-summary">Cosmic Diner, a Hell's Kitchen eatery that's been operating for more than half a century, is about to close its doors for good.</p>
+  <span class="card-author">By Nick  Caloway</span>
+</article>
+<article class="card" data-cat="ny">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#7c3aed">New York</span>
+    <span class="meta">CBS NY &middot; 19h ago</span>
+  </div>
+  <a href="https://www.cbsnews.com/newyork/news/new-jersey-2027-minimum-wage-new-laws/" target="_blank" rel="noopener" class="card-title">New Jersey's minimum wage increasing in 2027, among other new laws</a>
+  <p class="card-summary">New Jersey residents are starting the new year with changes in the law, including a bump in the minimum wage.</p>
+  <span class="card-author">By Christine  Sloan</span>
+</article>
+<article class="card" data-cat="sandiego">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#0891b2">San Diego</span>
+    <span class="meta">KPBS &middot; 23h ago</span>
+  </div>
+  <a href="https://www.kpbs.org/news/public-safety/2027/01/01/severe-thunderstorm-warning-issued-for-san-diego-county" target="_blank" rel="noopener" class="card-title">Winter storm hits its peak as outages, rescues reported in San Diego County</a>
+  <p class="card-summary">According to the National Weather Service, roughly 2.5 inches of rain fell in some locations of the county over a 12-hour period.</p>
+  <span class="card-author">By City News Service</span>
+</article>
+<article class="card" data-cat="science">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#4f46e5">Science</span>
+    <span class="meta">Ars Technica &middot; 1d ago</span>
+  </div>
+  <a href="https://arstechnica.com/science/2027/01/exotic-quantum-vortexes-can-be-modeled-with-soap-bubbles/" target="_blank" rel="noopener" class="card-title">Exotic quantum vortexes can be modeled with soap bubbles</a>
+  <p class="card-summary">Math describing a soap solution flowing past an obstacle matches quantum behavior.</p>
+  <span class="card-author">By Jacek Krywko</span>
+</article>
+<article class="card" data-cat="biology">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#16a34a">Biology</span>
+    <span class="meta">Phys.org Biology &middot; 1d ago</span>
+  </div>
+  <a href="https://phys.org/news/2026-12-common-bacteria-mess-biological-clocks.html" target="_blank" rel="noopener" class="card-title">Common bacteria can mess with the timing of biological clocks, new study finds</a>
+  <p class="card-summary">New research at the University of California, Santa Cruz, reveals that—along with light, darkness and time of day—common bacteria can control our biological clocks. The study, to be published on Jan. 1 in Science Advances, reports that soluble bacterial components directly alter circadian rhythms...</p>
+  
+</article>
+<article class="card" data-cat="biology">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#16a34a">Biology</span>
+    <span class="meta">Phys.org Biology &middot; 1d ago</span>
+  </div>
+  <a href="https://phys.org/news/2026-12-imaging-technology-genes-soybean-roots.html" target="_blank" rel="noopener" class="card-title">New imaging technology spots genes that shape soybean roots</a>
+  <p class="card-summary">The global population is growing, and we need the food to support it. At the same time, extreme weather is becoming more frequent, increasing the likelihood of floods and droughts even in the world's agricultural regions. What if the solution to these problems has been growing beneath our feet al...</p>
+  
+</article>
+<article class="card" data-cat="sandiego">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#0891b2">San Diego</span>
+    <span class="meta">Times of San Diego &middot; 1d ago</span>
+  </div>
+  <a href="https://timesofsandiego.com/transportation/2027/01/01/mts-report-transit-economic-development-san-diego/" target="_blank" rel="noopener" class="card-title">MTS: Transit central to economic development in region, even as agency faces financial crossroads</a>
+  <p class="card-summary">San Diego’s transit system supports almost $1 billion in regional economic activity, according to an economic impact report.</p>
+  <span class="card-author">By Drew Sitton • Times of San Diego</span>
+</article>
+<article class="card" data-cat="science">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#4f46e5">Science</span>
+    <span class="meta">Ars Technica &middot; 1d ago</span>
+  </div>
+  <a href="https://arstechnica.com/science/2027/01/bacterial-debris-can-reset-cells-internal-clocks/" target="_blank" rel="noopener" class="card-title">Bacterial debris can reset cells' internal clocks</a>
+  <p class="card-summary">Different cells respond differently, and we don't know what mediates the effect.</p>
+  <span class="card-author">By Jacek Krywko</span>
+</article>
+<article class="card" data-cat="science">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#4f46e5">Science</span>
+    <span class="meta">Ars Technica &middot; 1d ago</span>
+  </div>
+  <a href="https://arstechnica.com/science/2027/01/meet-the-nsas-top-secret-hidden-figures-the-queens-of-code/" target="_blank" rel="noopener" class="card-title">Meet the NSA's top secret hidden figures: the Queens of Code</a>
+  <p class="card-summary">Eileen Buckholtz's new book tells the stories of NSA's computing women from the '60s, '70s, and '80s</p>
+  <span class="card-author">By Jennifer Ouellette</span>
+</article>
+<article class="card" data-cat="sandiego">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#0891b2">San Diego</span>
+    <span class="meta">Times of San Diego &middot; 1d ago</span>
+  </div>
+  <a href="https://timesofsandiego.com/politics/2027/01/01/new-california-laws-jan-1/" target="_blank" rel="noopener" class="card-title">These new California laws took effect Jan. 1</a>
+  <p class="card-summary">Outgoing California Gov. Gov. Gavin Newsom signed hundreds of bills this year, including many affecting health, AI, public safety and the environment.</p>
+  <span class="card-author">By Adam Ashton • CalMatters</span>
+</article>
+<article class="card" data-cat="neuro">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#9333ea">Neuro</span>
+    <span class="meta">ScienceDaily Neuro &middot; 1d ago</span>
+  </div>
+  <a href="https://www.sciencedaily.com/releases/2026/12/261222040400.htm" target="_blank" rel="noopener" class="card-title">For the first time, scientists pinpoint two types of brain cells linked to depression</a>
+  <p class="card-summary">Scientists have identified two types of brain cells with altered gene activity in people with depression, revealing disruptions in systems that regulate mood, stress, and inflammation. The breakthrough could open the door to an entirely new approach to treating the disorder.</p>
+  
+</article>
+<article class="card" data-cat="wildlife">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#65a30d">Wildlife</span>
+    <span class="meta">Mongabay &middot; 1d ago</span>
+  </div>
+  <a href="https://news.mongabay.com/short-article/2027/01/black-sea-sturgeon-win-protection-for-spawning-grounds-in-georgia-river/" target="_blank" rel="noopener" class="card-title">Black Sea sturgeon win protection for spawning grounds in Georgia river</a>
+  <p class="card-summary">Georgia has established a new nature reserve to protect a spawning and nursery hotspot for critically endangered sturgeon species in the nation’s Rioni River. The Rioni Managed Reserve, a 554-hectare (1,369-acre) area in western Georgia’s Samtredia municipality, came into force on Jan. 1, followi...</p>
+  <span class="card-author">By Shanna Hanbury</span>
+</article>
+<article class="card" data-cat="education">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#ca8a04">Education</span>
+    <span class="meta">The 74 &middot; 1d ago</span>
+  </div>
+  <a href="https://www.the74million.org/article/democracy-doesnt-begin-at-18/" target="_blank" rel="noopener" class="card-title">Opinion: Democracy Doesn’t Begin at 18</a>
+  <p class="card-summary">In the days since the midterms, I’ve been thinking about a question that can get lost in conversations about voter turnout: Where do young people who are still too young to cast a ballot fit into our democracy? Before I could even vote, I understood the importance of political participation. In 2...</p>
+  <span class="card-author">By Faith Vieira</span>
+</article>
+<article class="card" data-cat="wildlife">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#65a30d">Wildlife</span>
+    <span class="meta">Mongabay &middot; 1d ago</span>
+  </div>
+  <a href="https://news.mongabay.com/2027/01/why-saving-south-asias-pangolins-requires-cross-border-action-interview-with-priyan-perera/" target="_blank" rel="noopener" class="card-title">Why saving South Asia’s pangolins requires cross-border action: Interview with Priyan Perera</a>
+  <p class="card-summary">COLOMBO/KATHMANDU — Dubbed the &amp;#8220;world’s most trafficked wild mammal,&amp;#8221; the pangolin faces a quiet crisis across South Asia. While global attention frequently zeroes in on mass seizures, native populations of the Indian pangolin (Manis crassicaudata) and Chinese pangolin (Manis pentadac...</p>
+  <span class="card-author">By Dilrukshi Handunnetti</span>
+</article>
+<article class="card" data-cat="wildlife">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#65a30d">Wildlife</span>
+    <span class="meta">Mongabay &middot; 1d ago</span>
+  </div>
+  <a href="https://news.mongabay.com/2027/01/eight-year-old-miss-little-environment-kenya-marren-akeyos-2027-new-years-wishes/" target="_blank" rel="noopener" class="card-title">Eight-year-old Miss Little Environment Kenya Marren Akeyo’s 2027 New Year’s Wishes</a>
+  <p class="card-summary">She is only eight years old, but Marren Akeyo has already addressed delegates at a United Nations climate conference, during the COP31 in Türkiye. Growing up in Kisumu, on the shores of Lake Victoria in western Kenya, she became interested in environmental protection after witnessing plastic poll...</p>
+  <span class="card-author">By Jahëna Louisin</span>
+</article>
+<article class="card" data-cat="wildlife">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#65a30d">Wildlife</span>
+    <span class="meta">Mongabay &middot; 1d ago</span>
+  </div>
+  <a href="https://news.mongabay.com/short-article/2027/01/snapshots-of-hope-5-wildlife-sightings-that-researchers-celebrated-in-2026/" target="_blank" rel="noopener" class="card-title">Snapshots of hope: 5 wildlife sightings that researchers celebrated in 2026</a>
+  <p class="card-summary">Every year, Mongabay reports on wildlife sightings that have brought conservation hope: an animal spotted where it’s not been seen for decades, a bird documented in a country for the first time, or the successful photograph of a species only recorded a handful of times in the past. Below are five...</p>
+  <span class="card-author">By Shreya Dasgupta</span>
+</article>
+<article class="card" data-cat="wildlife">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#65a30d">Wildlife</span>
+    <span class="meta">Mongabay &middot; 1d ago</span>
+  </div>
+  <a href="https://news.mongabay.com/short-article/2027/01/from-tulips-to-giant-water-lilies-four-stories-of-threatened-plants-from-2026/" target="_blank" rel="noopener" class="card-title">From tulips to giant water lilies: four stories of threatened plants from 2026</a>
+  <p class="card-summary">Plants produce the oxygen we breathe. They are the base of our food chains. Many of them are also threatened and disappearing rapidly. In 2026, Mongabay reported on several such imperiled plants globally, and what people are doing to help them.  Tracing the origins of tulips All tulips growing in...</p>
+  <span class="card-author">By David Brown</span>
+</article>
+<article class="card" data-cat="wildlife">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#65a30d">Wildlife</span>
+    <span class="meta">Mongabay &middot; 1d ago</span>
+  </div>
+  <a href="https://news.mongabay.com/short-article/2027/01/what-are-we-supposed-to-live-on-residents-of-chilean-town-react-to-rare-earth-mining-plans/" target="_blank" rel="noopener" class="card-title">‘What are we supposed to live on?’ Residents of Chilean town react to rare-earth mining plans</a>
+  <p class="card-summary">A growing rush to mine rare earths in southern Chile gained renewed momentum after a March 2026 deal between the United States and right-wing Chilean President José Antonio Kast. The joint declaration aims to identify “actions that promote the resilience and security of critical mineral supply ch...</p>
+  <span class="card-author">By Shanna Hanbury</span>
+</article>
+<article class="card" data-cat="education">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#ca8a04">Education</span>
+    <span class="meta">Education Week &middot; 1d ago</span>
+  </div>
+  <a href="https://www.edweek.org/policy-politics/the-nations-largest-state-will-participate-in-trumps-school-choice-program/2027/01" target="_blank" rel="noopener" class="card-title">The Nation's Largest State Will Participate in Trump's School Choice Program</a>
+  <p class="card-summary">The state with more K-12 students than any other will participate in the new federal scholarship tax credit program.</p>
+  
+</article>
+<article class="card" data-cat="wildlife">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#65a30d">Wildlife</span>
+    <span class="meta">Mongabay &middot; 1d ago</span>
+  </div>
+  <a href="https://news.mongabay.com/2027/01/study-cites-deeply-concerning-shift-from-subsistence-to-commercial-wildlife-hunting-in-laos/" target="_blank" rel="noopener" class="card-title">Study cites ‘deeply concerning’ shift from subsistence to commercial wildlife hunting in Laos</a>
+  <p class="card-summary">Little is known about hunting in Laos, even as data suggest many species are in decline across the country. In an effort to fill this gap, a recent survey of wildlife hunting in three rural provinces has shed light on levels of poaching — and drawn concern from experts. In addition to finding tha...</p>
+  <span class="card-author">By Sean Mowbray</span>
+</article>
+<article class="card" data-cat="wildlife">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#65a30d">Wildlife</span>
+    <span class="meta">Mongabay &middot; 1d ago</span>
+  </div>
+  <a href="https://news.mongabay.com/2027/01/in-the-comoros-reforestation-takes-root-when-farmers-pick-the-trees/" target="_blank" rel="noopener" class="card-title">In the Comoros, reforestation takes root when farmers pick the trees</a>
+  <p class="card-summary">On the steep slopes above Ngandzale, a village on the island of Anjouan in the Comoros, heavy rains used to carry away Ahmed Attoumane&amp;#8217;s soil. Now tree roots hold it in place. &amp;#8220;I gained more land because erosion had been carrying the soil away,&amp;#8221; Attoumane told Mongabay in a voic...</p>
+  <span class="card-author">By Kelsey Nowakowski</span>
+</article>
+<article class="card" data-cat="health">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#e11d48">Health</span>
+    <span class="meta">AP Health &middot; 1d ago</span>
+  </div>
+  <a href="https://apnews.com/article/britain-smoking-ban-cigarettes-6822cdaf7dbe5037a5693da2c9b52af3?utm_source=flipboard&amp;utm_content=AssociatedPress%2Fmagazine%2FHealth" target="_blank" rel="noopener" class="card-title">Britain enacts groundbreaking law to create a smoke-free generation</a>
+  <p class="card-summary">LONDON (AP) — Britain’s effort to snuff out smoking for an entire generation — and those who follow — goes into effect on Friday. A landmark law bans the sale of tobacco to anyone born after Dec. 31, 2008. That means that anyone who is under 18 on New Year’s Day will face a lifetime ban on buying …</p>
+  <span class="card-author">By BRIAN MELLEY</span>
+</article>
+<article class="card" data-cat="health">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#e11d48">Health</span>
+    <span class="meta">AP Health &middot; 1d ago</span>
+  </div>
+  <a href="https://apnews.com/article/congo-rebels-ceasefire-ebola-kivu-humanitarian-aid-a6f1338da970523920617e8d6f68c2c6?utm_source=flipboard&amp;utm_content=AssociatedPress%2Fmagazine%2FHealth" target="_blank" rel="noopener" class="card-title">Congo and rebel groups agree to one-month fighting pause for delivery of humanitarian aid</a>
+  <p class="card-summary">KINSHASA, Congo (AP) — The Congolese government and rebel groups agreed Thursday to a one-month humanitarian pause to allow delivery of aid in parts of conflict-wracked eastern Congo where fighting has hampered efforts to contain Ebola. The government and the Front for the Refoundation of the …</p>
+  <span class="card-author">By JEAN-YVES KAMALE and OPE ADETAYO</span>
+</article>
+<article class="card" data-cat="biology">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#16a34a">Biology</span>
+    <span class="meta">Phys.org Biology &middot; 2d ago</span>
+  </div>
+  <a href="https://phys.org/news/2026-12-efficient-biofactories.html" target="_blank" rel="noopener" class="card-title">Turning plants into efficient biofactories</a>
+  <p class="card-summary">One major advantage of chloroplast genetic engineering is the ability to introduce several synthetic genes into chloroplasts at once as a single piece of DNA. This offers considerable potential for using plants as production platforms for biomaterials, high-value proteins and pharmaceuticals.</p>
+  
+</article>
+<article class="card" data-cat="biology">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#16a34a">Biology</span>
+    <span class="meta">Phys.org Biology &middot; 2d ago</span>
+  </div>
+  <a href="https://phys.org/news/2026-12-molecular-reveals-west-african-hijacks.html" target="_blank" rel="noopener" class="card-title">Molecular map reveals how a West African plant hijacks the biology of sweet taste</a>
+  <p class="card-summary">Sweetness isn't just for sugars. Proteins can have a sugary taste as well, including thaumatin, a sweet protein made by a West African fruit. Molecule for molecule, it's more than 100,000 times sweeter than common table sugar.</p>
+  
+</article>
+<article class="card" data-cat="biology">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#16a34a">Biology</span>
+    <span class="meta">ScienceDaily Bio &middot; 2d ago</span>
+  </div>
+  <a href="https://www.sciencedaily.com/releases/2026/12/261216074032.htm" target="_blank" rel="noopener" class="card-title">This mysterious “blind snake” has been hiding in plain sight for over 120 years</a>
+  <p class="card-summary">A mysterious snake-like amphibian that spends most of its life underground has been identified as a new species in Brazil. Scientists discovered that the creature had been hiding in plain sight for more than a century, with specimens mistakenly classified as another species as early as 1902.</p>
+  
+</article>
+<article class="card" data-cat="biology">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#16a34a">Biology</span>
+    <span class="meta">ScienceDaily Bio &middot; 2d ago</span>
+  </div>
+  <a href="https://www.sciencedaily.com/releases/2026/12/261222011751.htm" target="_blank" rel="noopener" class="card-title">Scientists unlock nature’s secret recipe for a rare cancer-fighting compound</a>
+  <p class="card-summary">Researchers have decoded how plants produce mitraphylline, a rare compound with promising anticancer and anti-inflammatory properties. The discovery could unlock sustainable production of valuable natural compounds that have long been difficult to obtain.</p>
+  
+</article>
+<article class="card" data-cat="health">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#e11d48">Health</span>
+    <span class="meta">STAT News &middot; 2d ago</span>
+  </div>
+  <a href="https://www.statnews.com/2026/12/31/how-to-deliver-breech-babies-vaginally-one-doctors-story/?utm_campaign=rss" target="_blank" rel="noopener" class="card-title">STAT+: Inside one doctor’s efforts to preserve the lost art of breech births</a>
+  <p class="card-summary">One of the last doctors in the U.S. to offer women with breech babies an alternative to a C-section is planning to retire. Who will take her place?</p>
+  <span class="card-author">By Naomi Martin — Boston Globe</span>
+</article>
+<article class="card" data-cat="health">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#e11d48">Health</span>
+    <span class="meta">STAT News &middot; 2d ago</span>
+  </div>
+  <a href="https://www.statnews.com/2026/12/31/first-opinion-stat-most-read-2026/?utm_campaign=rss" target="_blank" rel="noopener" class="card-title">Opinion: The most-read First Opinions of 2026</a>
+  <p class="card-summary">STAT’s most read First Opinion essay of 2026 was no surprise.</p>
+  <span class="card-author">By Torie Bosch</span>
+</article>
+<article class="card" data-cat="biology">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#16a34a">Biology</span>
+    <span class="meta">ScienceDaily Bio &middot; 2d ago</span>
+  </div>
+  <a href="https://www.sciencedaily.com/releases/2026/12/261222065132.htm" target="_blank" rel="noopener" class="card-title">Bizarre crocodiles ruled Australia for 50 million years. What happened to them?</a>
+  <p class="card-summary">Australasia was once dominated by a bizarre family of crocodilians that included giant aquatic predators, dwarf island species, and formidable hunters that stalked prey on land. Fossil and archaeological evidence suggests humans may have played a role in wiping out some of the last survivors of t...</p>
+  
+</article>
+<article class="card" data-cat="neuro">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#9333ea">Neuro</span>
+    <span class="meta">Neuroscience News &middot; 2d ago</span>
+  </div>
+  <a href="https://neurosciencenews.com/higher-blood-inflammation-marker-linked-to-faster-cognitive-decline/" target="_blank" rel="noopener" class="card-title">Higher Blood Inflammation Marker Linked to Faster Cognitive Decline</a>
+  <p class="card-summary">Older adults with higher levels of the blood inflammation marker interleukin-8 (IL-8), or faster increases in it over time, may experience slightly faster declines in thinking and memory skills. The study also shows how inflammation interacts differently with Alzheimer's biomarkers like amyloid a...</p>
+  <span class="card-author">By Neuroscience News</span>
+</article>
+<article class="card" data-cat="neuro">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#9333ea">Neuro</span>
+    <span class="meta">Neuroscience News &middot; 2d ago</span>
+  </div>
+  <a href="https://neurosciencenews.com/pregnancy-peridontis-neurodevelopment-32526/" target="_blank" rel="noopener" class="card-title">Maternal Gum Disease Alters Offspring Brain Development and Behavior</a>
+  <p class="card-summary">Chronic maternal periodontitis may shape brain development and behavior in the next generation. Researchers found that maternal gum disease disrupted maternal and offspring gut microbiota, altered fetal cerebellar DNA methylation before birth, and led to reduced sociability and locomotor activity...</p>
+  <span class="card-author">By Neuroscience News</span>
+</article>
+<article class="card" data-cat="neuro">
+  <div class="card-header">
+    <span class="pill" style="--pill-color:#9333ea">Neuro</span>
+    <span class="meta">Neuroscience News &middot; 2d ago</span>
+  </div>
+  <a href="https://neurosciencenews.com/4-in-5-suicide-deaths-lack-documented-prior-disclosure/" target="_blank" rel="noopener" class="card-title">4 in 5 Suicide Deaths Lack Documented Prior Disclosure</a>
+  <p class="card-summary">Four out of five people who died by suicide in the United States had no documented disclosure of suicidal intent in the month before death, according to a new study analyzing over 438,000 deaths from 2003 to 2023.</p>
+  <span class="card-author">By Neuroscience News</span>
+</article>
+  </main>
+
+  <footer>Signal &mdash; free, no-clickbait news. Powered by RSS.</footer>
+</div>
+<script>
+(function(){
+  const pills = document.querySelectorAll('.filter-pill');
+  const cards = document.querySelectorAll('.card');
+  pills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      pills.forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      const f = pill.dataset.filter;
+      cards.forEach(c => {
+        c.style.display = (f === 'all' || c.dataset.cat === f) ? '' : 'none';
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
